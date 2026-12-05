@@ -154,24 +154,30 @@ function githubRepo(link) {
 }
 
 /**
- * Resume rule: a project title links to its GitHub repo. With no repo it links to the bank's
- * demo URL until there is one, and with no link at all it stays plain. A private repo also
- * leaves it plain, since it would 404 for an employer. Each exception comes back as a note. An
- * anonymous request tells private from public; if GitHub can't be reached, the link stays.
+ * Resume rule: a project heading reads "Title (demo) (github)", each a blue link, showing only
+ * the ones that exist. demo is the bank's demo URL (or its link when that isn't a GitHub repo);
+ * github is the bank's repo, left off when private, since it would 404 for an employer. Anything
+ * missing comes back as a note. An anonymous request tells private from public; if GitHub can't
+ * be reached, the link stays.
  */
-async function resumeTitleLink(p) {
+async function resumeTitleLinks(p) {
+  const isUrl = (u) => /^https?:\/\//i.test(String(u || "").trim());
   const repo = githubRepo(p.link);
-  if (!repo) {
-    const demo = String(p.link || "").trim();
-    return /^https?:\/\//i.test(demo)
-      ? { link: demo, note: `${p.title}: links to its demo (${demo}) because it has no GitHub repo in the bank.` }
-      : { link: "", note: `${p.title}: not linked, it has no GitHub repo in the bank.` };
-  }
-  try {
-    const res = await fetch(repo, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(8000) });
-    if (res.status === 404) return { link: "", note: `${p.title}: not linked, ${repo} is private or missing, so it would 404 for an employer.` };
-  } catch { /* offline: keep the link */ }
-  return { link: repo };
+  const demo = isUrl(p.demo) ? p.demo.trim() : !repo && isUrl(p.link) ? p.link.trim() : "";
+  const notes = [];
+  let github = "";
+  if (repo) {
+    github = repo;
+    try {
+      const res = await fetch(repo, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(8000) });
+      if (res.status === 404) {
+        github = "";
+        notes.push(`no (github) link, ${repo} is private or missing`);
+      }
+    } catch { /* offline: keep the link */ }
+  } else notes.push("no (github) link, the bank has no repo");
+  if (!demo) notes.push("no (demo) link, the bank has no demo");
+  return { github, demo, ...(notes.length ? { note: `${p.title}: ${notes.join("; ")}.` } : {}) };
 }
 
 // profile.json holds contact details, so it's gitignored and lives only on this machine.
@@ -487,7 +493,7 @@ server.registerTool(
       const chosen = await Promise.all(projects.map(async (sel) => {
         const p = findProject(list, sel.project);
         if (!p) throw new Error(`No project matches "${sel.project}". Known ids: ${list.map((x) => x.id).join(", ")}`);
-        return { title: p.title, dates: p.dates, ...(await resumeTitleLink(p)), tech: sel.tech || (p.tech || []).slice(0, 6), bullets: sel.bullets || p.bullets || [] };
+        return { title: p.title, dates: p.dates, ...(await resumeTitleLinks(p)), tech: sel.tech || (p.tech || []).slice(0, 6), bullets: sel.bullets || p.bullets || [] };
       }));
       const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
       const companies = profile.experience.map((x) => x.company).join(", ");
@@ -508,13 +514,41 @@ server.registerTool(
         return { ...x, bullets: edit?.bullets || x.bullets || linked?.bullets || [] };
       });
 
-      const buffer = await renderResume({ profile, projects: chosen, experience: jobs, skills: skills || profile.skills, graduation: gradDate });
-      const saved = await saveResume({ dir: RESUME_DIR, company, role, name: profile.name, buffer });
+      const render = (extra) => renderResume({ profile, projects: chosen, experience: jobs, skills: skills || profile.skills, graduation: gradDate, extra });
+      let saved = await saveResume({ dir: RESUME_DIR, company, role, name: profile.name, buffer: await render(0) });
+      // Fill the page: spread the empty space at the bottom across the gaps between entries and bullets
+      // (capped at 8pt each so it never looks stretched), backing off if Word then spills onto page 2.
+      if (saved.pages === 1 && saved.bottomGap > 10) {
+        const slots = jobs.reduce((n, x) => n + 1 + x.bullets.length, 0) + chosen.reduce((n, p) => n + 1 + p.bullets.length, 0)
+          + profile.education.length + (skills || profile.skills).length + 2 * 4;
+        // Search for the most spacing that still fits: grow by the remaining gap, bisect after a spill.
+        const MAX = 160;
+        let fits = 0, spills = Infinity, best = saved, lastFit = true;
+        let extra = Math.min(MAX, (saved.bottomGap * 20) / slots);
+        for (let i = 0; i < 6; i++) {
+          const attempt = await saveResume({ dir: RESUME_DIR, company, role, name: profile.name, buffer: await render(extra) });
+          if (attempt.pages === 1) {
+            fits = extra; best = attempt; lastFit = true;
+            if (attempt.bottomGap <= 6 || extra >= MAX) break;
+            extra = spills < Infinity ? (fits + spills) / 2 : Math.min(MAX, extra + (attempt.bottomGap * 20) / slots);
+          } else {
+            spills = extra; lastFit = false;
+            extra = (fits + spills) / 2;
+          }
+          if (spills - fits < 2) break;
+        }
+        saved = best;
+        // The file on disk is the last attempt; if that one spilled, write the best fit back.
+        if (!lastFit) saved = await saveResume({ dir: RESUME_DIR, company, role, name: profile.name, buffer: await render(fits) });
+      }
+      if (saved.bottomGap > 36) saved.pageNote += ` About ${saved.bottomGap}pt is still empty at the bottom; add a bullet or a project to fill it, then call write_resume again.`;
       const result = { ...saved, graduation: gradDate || options[0], projects: chosen.map((p) => p.title) };
       const linkNotes = chosen.map((p) => p.note).filter(Boolean);
       if (linkNotes.length) result.title_link_notes = linkNotes;
       // Past about 112 characters at this size, a heading runs into its right-aligned date. Word still calls that one page.
-      const crowded = chosen.filter((p) => `${p.title} | ${p.tech.join(", ")} ${p.dates || ""}`.length > 112).map((p) => p.title);
+      const crowded = chosen
+        .filter((p) => `${p.title}${p.demo ? " (demo)" : ""}${p.github ? " (github)" : ""} | ${p.tech.join(", ")} ${p.dates || ""}`.length > 112)
+        .map((p) => p.title);
       if (crowded.length) result.warning = `Heading may run into its date: ${crowded.join("; ")}. Pass fewer or shorter tech tags and call write_resume again.`;
       if (saved.pages > 1) {
         return fail(`The resume is ${saved.pages} pages; it has to fit on one. Trim bullets, shorten wrapped lines or drop a project, then call write_resume again.\n\n` + JSON.stringify(result, null, 2));
@@ -772,8 +806,9 @@ Work through this in order:
    - Projects: 3 (2 to 4 if the fit calls for it), most relevant first. Don't list ${[...linked].join(" or ") || "a project"} as a project; it already appears under Experience.
    - Bullets: start from the bank's bullets and reword only to use the posting's terms where they're true. Same facts, same numbers; never invent metrics. The lead project and lead job may have up to 5 bullets, the rest 2–3.
    - Bold the key technologies and metrics in each bullet with **double asterisks**, the way the style reference does (for example "Cut **cost per task by 65%**", "on **Amazon Bedrock**").
-   - Project titles link to their GitHub repos; write_resume does this from the bank's link and reports any exception in title_link_notes (a demo link when there's no repo, plain text when there's no link or the repo is private).
-   - Project tech (shown in the heading): up to 6 tags, posting-relevant first. Keep the heading on one line.
+   - Project headings read "Title (demo) (github)", each link in blue; write_resume builds these from the bank's demo and repo and reports any missing link in title_link_notes. Company names under Experience link to their homepages from the profile's url.
+   - Project tech (shown in the heading): up to 4 tags, posting-relevant first. Keep the heading on one line (the (demo) (github) links take room too).
+   - The page should be full: write_resume spreads spare space between entries, but if pageNote says space is still empty at the bottom, add a bullet or a project and call it again.
    - Technical Skills: 4 lines, posting-relevant groups and skills first. Add a skill only if a project or job shows it.
    - Past resumes in the library show structure, phrasing and emphasis only. Every fact must come from the bank, my profile, or the code.
 7. When I approve, call write_resume with job_text set to the posting. It reads projects as deployed, so if step 5 changed the bank, the update must be pushed first. If it reports more than one page, trim (shorten wrapped bullets first, then drop the weakest bullet or project) and call it again until it fits. If it returns a warning, fix that too and call it again. Report the .docx path and whether Word confirmed one page (pageNote); if it couldn't, tell me to check it. Tell me about any title_link_notes.
