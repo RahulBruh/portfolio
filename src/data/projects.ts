@@ -245,6 +245,24 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: "scheduler-app",
+    title: "Personal Adaptive Scheduler",
+    tag: "Mobile / Full-Stack · Aug 2026",
+    shortDesc:
+      "An Expo app and FastAPI backend whose agent scrapes Canvas twice a day and uses Claude to fold new coursework into a fixed daily schedule.",
+    description:
+      "A single-user scheduling app built around a fixed daily skeleton of wake-up, run, workout, classes, a coffee-shop study block and bedtime. Twice a day an agent logs into Canvas with Playwright (the school doesn't grant API access), reads the calendar and dashboard, and asks Claude to turn that text into structured assignments with suggested work blocks, taking the user's own completion notes into account. A deterministic placer then fits each block around the day by priority. The Expo app shows the day as a timeline, has a calendar view, lets the user mark tasks done or skipped with notes, and gets push notifications when the schedule changes.",
+    img: "/assets/scheduler-app.svg",
+    tech: ["Python", "FastAPI", "SQLite", "Playwright", "Claude API", "React Native", "Expo", "TypeScript", "pytest"],
+    github: "https://github.com/RahulBruh/scheduler-app",
+    highlights: [
+      "Built a FastAPI + SQLite backend that generates a fixed daily schedule and runs a Claude-powered agent twice a day, on 3:30 AM and 9:30 PM systemd timers, to fold new coursework into it.",
+      "Resolved overlaps deterministically with a priority order (class > sleep > run > workout > coffee > assignment): agent suggestions are trimmed around higher-priority blocks or kept and flagged when they can't fit, and the generator is covered by pytest tests.",
+      "Automated Canvas LMS access with Playwright browser automation and a saved login session, since API access wasn't available, and had Claude return strict JSON (assignments plus reschedule notes) parsed from the scraped page text.",
+      "Built an Expo (React Native + TypeScript) app with a day timeline, calendar view, completion notes and push notifications, deployed against a VPS behind Caddy with systemd services.",
+    ],
+  },
+  {
     id: "sdxl-lora",
     title: "SDXL LoRA Fine-Tune",
     tag: "AI / ML · Jul 2026",

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#080C10"/><stop offset="1" stop-color="#0F1A22"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect x="430" y="50" width="340" height="590" rx="44" fill="#1C2027"/>
+<rect x="442" y="62" width="316" height="566" rx="34" fill="#F8FAFC"/>
+<rect x="552" y="72" width="96" height="22" rx="11" fill="#1C2027"/>
+<text x="600" y="128" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#0F172A" text-anchor="middle">Today</text>
+<text x="600" y="150" font-family="Inter, Arial, sans-serif" font-size="12" fill="#64748B" text-anchor="middle">Tue, Dec 8 · 4/10 done</text>
+<g font-family="Inter, Arial, sans-serif" font-size="14" fill="#0F172A">
+<rect x="458" y="170" width="284" height="44" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="520" y="178" width="4" height="28" rx="2" fill="#059669"/><text x="468" y="197" font-size="11" fill="#64748B">5:00 AM</text><text x="534" y="197">Morning Run</text>
+<rect x="458" y="222" width="284" height="44" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="520" y="230" width="4" height="28" rx="2" fill="#DC2626"/><text x="468" y="249" font-size="11" fill="#64748B">5:30 AM</text><text x="534" y="249">Workout</text>
+<rect x="458" y="274" width="284" height="44" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="520" y="282" width="4" height="28" rx="2" fill="#92400E"/><text x="468" y="301" font-size="11" fill="#64748B">7:00 AM</text><text x="534" y="301">Coffee shop</text>
+<rect x="458" y="326" width="284" height="44" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="520" y="334" width="4" height="28" rx="2" fill="#2563EB"/><text x="468" y="353" font-size="11" fill="#64748B">9:40 AM</text><text x="534" y="353">Algorithms</text>
+<rect x="458" y="378" width="284" height="44" rx="8" fill="#F5F3FF" stroke="#A78BFA" stroke-width="2"/><rect x="520" y="386" width="4" height="28" rx="2" fill="#7C3AED"/><text x="468" y="405" font-size="11" fill="#64748B">11:05 AM</text><text x="534" y="405">HW 6: Dynamic Prog.</text>
+<rect x="458" y="430" width="284" height="44" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="520" y="438" width="4" height="28" rx="2" fill="#2563EB"/><text x="468" y="457" font-size="11" fill="#64748B">1:00 PM</text><text x="534" y="457">Linear Algebra</text>
+<rect x="458" y="482" width="284" height="44" rx="8" fill="#F5F3FF" stroke="#A78BFA" stroke-width="2"/><rect x="520" y="490" width="4" height="28" rx="2" fill="#7C3AED"/><text x="468" y="509" font-size="11" fill="#64748B">2:45 PM</text><text x="534" y="509">Prep: Quiz 9</text>
+</g>
+<g font-family="JetBrains Mono, Consolas, monospace" font-size="15">
+<rect x="96" y="210" width="270" height="150" fill="#0F1419" stroke="#1E2A33"/>
+<text x="116" y="244" fill="#6B7585">3:30 AM · 9:30 PM</text>
+<text x="116" y="276" fill="#00D4FF">Canvas → Playwright</text>
+<text x="116" y="306" fill="#00D4FF">→ Claude → placer</text>
+<text x="116" y="338" fill="#34D399">+2 tasks folded in</text>
+<path d="M366 285 H 430" stroke="#00D4FF" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="834" y="240" width="270" height="90" fill="#0F1419" stroke="#1E2A33"/>
+<text x="854" y="276" fill="#E8EAF0">Push: Schedule updated</text>
+<text x="854" y="306" fill="#6B7585">2 new Canvas tasks</text>
+<path d="M770 285 H 834" stroke="#00D4FF" stroke-width="2" stroke-dasharray="6 5"/>
+</g>
+</svg>

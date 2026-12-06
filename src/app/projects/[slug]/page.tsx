@@ -8,6 +8,8 @@ import SdxlLoraDemo from "@/components/project-detail/SdxlLoraDemo";
 import PathfindingDemo from "@/components/project-detail/PathfindingDemo";
 import RubiksDemo from "@/components/project-detail/RubiksDemo";
 import OrderBookDemo from "@/components/project-detail/OrderBookDemo";
+import SchedulerDemo from "@/components/project-detail/SchedulerDemo";
+import RemoteDevDemo from "@/components/project-detail/RemoteDevDemo";
 import { GitHubIcon } from "@/components/shared/icons";
 
 export function generateStaticParams() {
@@ -47,6 +49,16 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
       {project.id === "rubiks-cube-solver" && (
         <div className="max-w-[1152px] mx-auto px-6 pt-16">
           <RubiksDemo />
+        </div>
+      )}
+      {project.id === "scheduler-app" && (
+        <div className="max-w-[1152px] mx-auto px-6 pt-16">
+          <SchedulerDemo />
+        </div>
+      )}
+      {project.id === "remote-dev" && (
+        <div className="max-w-[1152px] mx-auto px-6 pt-16">
+          <RemoteDevDemo />
         </div>
       )}
       {project.architecture && (
