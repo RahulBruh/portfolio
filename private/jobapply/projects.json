@@ -374,7 +374,8 @@
     "title": "Personal Adaptive Scheduler",
     "type": "Personal",
     "updatedAt": 1791329996000,
-    "id": "scheduler-app"
+    "id": "scheduler-app",
+    "demo": "https://www.rahulmoka.com/projects/scheduler-app"
   },
   {
     "bullets": [
@@ -492,7 +493,8 @@
     "title": "Remote Dev & Personal Automation System",
     "type": "Personal",
     "updatedAt": 1791329991000,
-    "id": "remote-dev-pi"
+    "id": "remote-dev-pi",
+    "demo": "https://www.rahulmoka.com/projects/remote-dev"
   },
   {
     "bullets": [
