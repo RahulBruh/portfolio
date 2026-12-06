@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="700" viewBox="0 0 1320 700">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1320" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#080C10"/>
+      <stop offset="1" stop-color="#0F1A22"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8FA3B4"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#00D4FF"/>
+    </marker>
+    <marker id="arrowWarn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#FFB454"/>
+    </marker>
+  </defs>
+  <rect width="1320" height="700" fill="url(#bg)"/>
+
+  <g font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+    <!-- parallel zone -->
+    <rect x="620" y="100" width="270" height="460" rx="14" fill="none" stroke="#00D4FF" stroke-opacity="0.35" stroke-dasharray="6 6"/>
+    <text x="755" y="90" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" fill="#00D4FF">PARALLEL · Send() fan-out</text>
+
+    <!-- edges: main flow -->
+    <g stroke="#8FA3B4" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <line x1="180" y1="330" x2="216" y2="330"/>
+      <line x1="380" y1="330" x2="416" y2="330"/>
+      <line x1="1090" y1="330" x2="1126" y2="330"/>
+      <line x1="1205" y1="385" x2="1205" y2="456"/>
+    </g>
+    <!-- fan out -->
+    <g stroke="#00D4FF" stroke-width="2" fill="none" marker-end="url(#arrowAccent)">
+      <path d="M580 330 C 610 330, 610 175, 636 175"/>
+      <line x1="580" y1="330" x2="636" y2="330"/>
+      <path d="M580 330 C 610 330, 610 485, 636 485"/>
+    </g>
+    <!-- fan in -->
+    <g stroke="#00D4FF" stroke-width="2" fill="none" marker-end="url(#arrowAccent)">
+      <path d="M875 175 C 905 175, 905 330, 926 330"/>
+      <line x1="875" y1="330" x2="926" y2="330"/>
+      <path d="M875 485 C 905 485, 905 330, 926 330"/>
+    </g>
+    <!-- replan loop -->
+    <path d="M1010 275 L1010 45 L500 45 L500 271" stroke="#FFB454" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#arrowWarn)"/>
+    <text x="755" y="34" text-anchor="middle" font-size="15" fill="#FFB454">failed: gaps → replan (up to 3 rounds)</text>
+    <text x="1108" y="318" text-anchor="middle" font-size="13" fill="#7EE787">pass</text>
+
+    <!-- nodes -->
+    <g>
+      <rect x="30" y="280" width="150" height="100" rx="10" fill="#0F1A22" stroke="#2A3A46"/>
+      <text x="105" y="322" text-anchor="middle" font-size="19" font-weight="600" fill="#E8EEF3">User</text>
+      <text x="105" y="346" text-anchor="middle" font-size="14" fill="#8FA3B4">research question</text>
+    </g>
+    <g>
+      <rect x="220" y="275" width="160" height="110" rx="10" fill="#0F1A22" stroke="#2A3A46"/>
+      <text x="300" y="315" text-anchor="middle" font-size="19" font-weight="600" fill="#E8EEF3">Supervisor</text>
+      <text x="300" y="339" text-anchor="middle" font-size="14" fill="#8FA3B4">writes the brief</text>
+      <text x="300" y="358" text-anchor="middle" font-size="14" fill="#8FA3B4">and sub-goals</text>
+    </g>
+    <g>
+      <rect x="420" y="275" width="160" height="110" rx="10" fill="#0F1A22" stroke="#2A3A46"/>
+      <text x="500" y="315" text-anchor="middle" font-size="19" font-weight="600" fill="#E8EEF3">Planner</text>
+      <text x="500" y="339" text-anchor="middle" font-size="14" fill="#8FA3B4">splits into ≤5 tasks,</text>
+      <text x="500" y="358" text-anchor="middle" font-size="14" fill="#8FA3B4">picks an agent each</text>
+    </g>
+
+    <g>
+      <rect x="640" y="120" width="235" height="110" rx="10" fill="#0F1A22" stroke="#00D4FF" stroke-opacity="0.6"/>
+      <text x="757" y="160" text-anchor="middle" font-size="19" font-weight="600" fill="#E8EEF3">Web researcher</text>
+      <text x="757" y="184" text-anchor="middle" font-size="14" fill="#8FA3B4">search engine</text>
+      <text x="757" y="204" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" fill="#00D4FF">Wikipedia · arXiv</text>
+    </g>
+    <g>
+      <rect x="640" y="275" width="235" height="110" rx="10" fill="#0F1A22" stroke="#00D4FF" stroke-opacity="0.6"/>
+      <text x="757" y="315" text-anchor="middle" font-size="19" font-weight="600" fill="#E8EEF3">RAG researcher</text>
+      <text x="757" y="339" text-anchor="middle" font-size="14" fill="#8FA3B4">vector DB over your docs</text>
+      <text x="757" y="359" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" fill="#00D4FF">Chroma</text>
+    </g>
+    <g>
+      <rect x="640" y="430" width="235" height="110" rx="10" fill="#0F1A22" stroke="#00D4FF" stroke-opacity="0.6"/>
+      <text x="757" y="470" text-anchor="middle" font-size="19" font-weight="600" fill="#E8EEF3">Data analyst</text>
+      <text x="757" y="494" text-anchor="middle" font-size="14" fill="#8FA3B4">LLM picks series, Python does math</text>
+      <text x="757" y="514" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" fill="#00D4FF">World Bank API · Python</text>
+    </g>
+
+    <g>
+      <rect x="930" y="275" width="160" height="110" rx="10" fill="#0F1A22" stroke="#FFB454" stroke-opacity="0.7"/>
+      <text x="1010" y="315" text-anchor="middle" font-size="19" font-weight="600" fill="#E8EEF3">Judge</text>
+      <text x="1010" y="339" text-anchor="middle" font-size="14" fill="#8FA3B4">checks every claim</text>
+      <text x="1010" y="358" text-anchor="middle" font-size="14" fill="#8FA3B4">against its sources</text>
+    </g>
+    <g>
+      <rect x="1130" y="275" width="150" height="110" rx="10" fill="#0F1A22" stroke="#2A3A46"/>
+      <text x="1205" y="315" text-anchor="middle" font-size="19" font-weight="600" fill="#E8EEF3">Writer</text>
+      <text x="1205" y="339" text-anchor="middle" font-size="14" fill="#8FA3B4">cited report,</text>
+      <text x="1205" y="358" text-anchor="middle" font-size="14" fill="#8FA3B4">one number per URL</text>
+    </g>
+    <g>
+      <rect x="1130" y="460" width="150" height="80" rx="10" fill="#00D4FF" fill-opacity="0.12" stroke="#00D4FF"/>
+      <text x="1205" y="497" text-anchor="middle" font-size="19" font-weight="600" fill="#E8EEF3">Final report</text>
+      <text x="1205" y="519" text-anchor="middle" font-size="14" fill="#8FA3B4">markdown + sources</text>
+    </g>
+
+    <!-- footer -->
+    <line x1="30" y1="600" x2="1290" y2="600" stroke="#1E2A33"/>
+    <g font-family="'JetBrains Mono', Consolas, monospace" font-size="14" fill="#8FA3B4">
+      <text x="30" y="635">typed graph state with reducers</text>
+      <text x="355" y="635">· SQLite checkpoints (resume)</text>
+      <text x="660" y="635">· per-agent token + cost tracking</text>
+      <text x="1000" y="635">· Claude or OpenAI</text>
+      <text x="30" y="665" fill="#6B7585">judge rejects claims citing unknown sources or numbers not in the computed result (±1%)</text>
+    </g>
+  </g>
+</svg>

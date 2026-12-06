@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#080C10"/>
+      <stop offset="1" stop-color="#0F1A22"/>
+    </linearGradient>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#00D4FF"/>
+    </marker>
+    <marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#FFB454"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="15" text-anchor="middle">
+    <g stroke="#00D4FF" stroke-width="2" fill="none" marker-end="url(#a)">
+      <line x1="270" y1="270" x2="326" y2="270"/>
+      <path d="M470 270 C 505 270, 505 160, 536 160"/>
+      <line x1="470" y1="270" x2="536" y2="270"/>
+      <path d="M470 270 C 505 270, 505 380, 536 380"/>
+      <path d="M700 160 C 735 160, 735 270, 766 270"/>
+      <line x1="700" y1="270" x2="766" y2="270"/>
+      <path d="M700 380 C 735 380, 735 270, 766 270"/>
+      <line x1="890" y1="270" x2="946" y2="270"/>
+    </g>
+    <path d="M830 240 L830 95 L400 95 L400 236" stroke="#FFB454" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#w)"/>
+    <g fill="#0F1A22" stroke="#2A3A46">
+      <rect x="150" y="240" width="120" height="60" rx="8"/>
+      <rect x="330" y="240" width="140" height="60" rx="8"/>
+      <rect x="770" y="240" width="120" height="60" rx="8" stroke="#FFB454"/>
+      <rect x="950" y="240" width="110" height="60" rx="8"/>
+    </g>
+    <g fill="#0F1A22" stroke="#00D4FF">
+      <rect x="540" y="130" width="160" height="60" rx="8"/>
+      <rect x="540" y="240" width="160" height="60" rx="8"/>
+      <rect x="540" y="350" width="160" height="60" rx="8"/>
+    </g>
+    <g fill="#E8EEF3">
+      <text x="210" y="275">Supervisor</text>
+      <text x="400" y="275">Planner</text>
+      <text x="620" y="165">Web</text>
+      <text x="620" y="275">RAG</text>
+      <text x="620" y="385">Data</text>
+      <text x="830" y="275">Judge</text>
+      <text x="1005" y="275">Writer</text>
+    </g>
+    <text x="615" y="85" fill="#FFB454" font-size="13">replan when evidence is weak</text>
+  </g>
+  <text x="600" y="530" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="600" letter-spacing="1" fill="#E8EEF3">deep-research-agent</text>
+  <text x="600" y="574" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#8FA3B4">7 LangGraph agents research in parallel and check each other's work.</text>
+</svg>

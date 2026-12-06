@@ -49,6 +49,19 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
           <RubiksDemo />
         </div>
       )}
+      {project.architecture && (
+        <div className="max-w-[1152px] mx-auto px-6 pt-16">
+          <h2 className="font-display text-2xl font-bold mb-6">Architecture</h2>
+          <div className="border border-border bg-frame p-2">
+            {/* eslint-disable-next-line @next/next/no-img-element -- static SVG diagram, shown at full width */}
+            <img
+              src={project.architecture}
+              alt={`${project.title} architecture diagram`}
+              className="block w-full h-auto"
+            />
+          </div>
+        </div>
+      )}
       {project.id === "cpp-order-book" && (
         <div className="max-w-[1152px] mx-auto px-6 pt-16">
           <OrderBookDemo />

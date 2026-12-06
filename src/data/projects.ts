@@ -10,12 +10,43 @@ export type Project = {
   github?: string;
   /** Live demo URL, shown as a "Live demo" button on the project page. */
   demo?: string;
+  /** Full, uncropped architecture diagram shown in its own section on the project page. */
+  architecture?: string;
   highlights: string[];
   /** Overrides the default `/projects/[id]` link — for projects with their own dedicated route. */
   href?: string;
 };
 
 export const PROJECTS: Project[] = [
+  {
+    id: "deep-research-agent",
+    title: "LangGraph Deep Research Agent",
+    tag: "Multi-Agent AI · Dec 2026",
+    shortDesc:
+      "Seven LangGraph agents split a research question into tasks, research them in parallel across the web, a vector DB and live World Bank data, check each other's work, and write a cited report.",
+    description:
+      "A multi-agent deep research system built with LangGraph. A supervisor turns the question into a research brief, a planner splits it into tasks, and three specialist researchers work on them in parallel: a web researcher (Wikipedia and arXiv), a RAG researcher over a Chroma vector database, and a data analyst that pulls World Bank series and computes figures in Python. A judge checks every finding against its cited sources and sends gaps back to the planner for another round when the evidence is weak; once it passes, a writer produces a markdown report with numbered citations. It runs on Claude or OpenAI models and was benchmarked against a single-agent baseline on the same questions.",
+    img: "/assets/deep-research-agent.svg",
+    architecture: "/assets/deep-research-agent-architecture.svg",
+    tech: [
+      "LangGraph",
+      "Python",
+      "Claude API",
+      "OpenAI API",
+      "Pydantic",
+      "ChromaDB",
+      "World Bank API",
+      "SQLite",
+      "pytest",
+    ],
+    github: "https://github.com/RahulBruh/deep-research-agent",
+    highlights: [
+      "Built a 7-agent LangGraph graph: a supervisor writes the research brief, a planner splits it into up to 5 tasks, and Send() fans them out to web, RAG and data researchers that run in parallel and merge results through state reducers. A judge sends gaps back to the planner for up to 3 rounds before a writer produces the cited report.",
+      "Kept claims grounded: findings may only cite source ids that exist in the graph state, the data analyst lets the LLM choose World Bank series and operations (latest, % change, CAGR, mean, ratio) while Python computes every number, and the judge rejects any claim whose numbers don't appear in the cited result within 1%. In the demo run it rejected 19 findings in the first round.",
+      "Benchmarked against a single-agent baseline on 15 questions (12 text, 3 data) with gpt-5 and gpt-5-mini: accuracy rose from 47% to 67% (text 7/12 → 8/12, data 0/3 → 2/3), at 38,989 vs. 2,356 mean tokens, $0.16 vs. $0.01 per question, and 167 s vs. 12 s median latency.",
+      "Made it hold up against real APIs: a per-host throttle with retry and backoff keeps parallel branches within Wikipedia and arXiv rate limits, SQLite checkpointing resumes interrupted runs, every agent's tokens and cost are tracked, a provider switch runs Claude or OpenAI (retrying when a reasoning model exhausts its output budget), and 27 pytest tests run the graph on a scripted fake LLM.",
+    ],
+  },
   {
     id: "campus-pilot",
     title: "Campus Pilot",
