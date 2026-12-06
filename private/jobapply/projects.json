@@ -1,6 +1,34 @@
 [
   {
     "bullets": [
+      "Built a 7-agent LangGraph system (supervisor, planner, web/RAG/data researchers, judge, writer) that fans tasks out in parallel with Send, merges evidence through state reducers, and loops back to the planner when the judge finds gaps, with SQLite checkpoints for crash-safe resume",
+      "Grounded every claim: researchers may cite only the sources they retrieved (Wikipedia/arXiv, a Chroma vector store, the World Bank API), statistics are computed in Python instead of generated, and the judge pairs code checks with an LLM review, rejecting 19 unsupported findings in a live run",
+      "Benchmarked against a single-agent baseline on 15 multi-hop and quantitative questions, raising accuracy from 47% to 67% (quantitative 0/3 → 2/3) at $0.16 vs. $0.01 per question, on a provider-agnostic Claude/OpenAI layer with 27 pytest tests"
+    ],
+    "category": "Machine Learning / AI",
+    "createdAt": 1796527570103,
+    "dates": "Dec. 2026",
+    "example": false,
+    "link": "https://github.com/RahulBruh/deep-research-agent",
+    "role": "Solo developer",
+    "summary": "Multi-agent deep-research system on LangGraph. A supervisor and planner send tasks to parallel web, RAG and data-analyst agents, and a judge sends weak evidence back for replanning before a writer produces a cited report.",
+    "tech": [
+      "Python",
+      "LangGraph",
+      "Multi-Agent Systems",
+      "RAG",
+      "OpenAI API",
+      "Claude API",
+      "ChromaDB",
+      "pytest"
+    ],
+    "title": "LangGraph Deep Research Agent",
+    "type": "Personal",
+    "updatedAt": 1796527570103,
+    "id": "langgraph-deep-research-agent"
+  },
+  {
+    "bullets": [
       "Built a full-stack student planner (FastAPI, SQLAlchemy, PostgreSQL; React 19 + TypeScript) for courses, class schedules, assignments and weighted grades, with every query scoped by course ownership so other users' data returns 404",
       "Implemented RAG over uploaded PDFs and notes: page-aware chunking, local bge-small embeddings in a pgvector HNSW index filtered by owner inside the vector query, and Claude answers whose [n] citations are checked against the chunks actually retrieved",
       "Deployed a public demo on Vercel (Vite frontend + FastAPI container, Neon Postgres) that creates a seeded sandbox account per visitor in ~2s, with AI spend capped per visitor and per day; covered by 48 pytest tests using a fake LLM and embedder"
@@ -8,7 +36,6 @@
     "category": "Full-Stack",
     "createdAt": 1795533440058,
     "dates": "Nov. 2026",
-    "demo": "https://campus-pilot-six.vercel.app/demo",
     "example": false,
     "link": "https://github.com/RahulBruh/campus-pilot",
     "role": "Solo developer",
@@ -26,7 +53,8 @@
     "title": "Campus Pilot",
     "type": "Personal",
     "updatedAt": 1795533440058,
-    "id": "campus-pilot"
+    "id": "campus-pilot",
+    "demo": "https://campus-pilot-six.vercel.app/demo"
   },
   {
     "bullets": [
@@ -37,7 +65,6 @@
     "category": "Other",
     "createdAt": 1794932595732,
     "dates": "Nov. 2026",
-    "demo": "https://www.rahulmoka.com/projects/rubiks-cube-solver",
     "example": false,
     "link": "https://github.com/RahulBruh/rubiks-cube-solver",
     "role": "Solo developer",
@@ -54,7 +81,8 @@
     "title": "Rubik's Cube Solver (C++ / WebAssembly)",
     "type": "Personal",
     "updatedAt": 1794932595732,
-    "id": "rubiks-cube-solver-c-webassembly"
+    "id": "rubiks-cube-solver-c-webassembly",
+    "demo": "https://www.rahulmoka.com/projects/rubiks-cube-solver"
   },
   {
     "bullets": [
@@ -64,7 +92,6 @@
     "category": "Full-Stack",
     "createdAt": 1794586060771,
     "dates": "Jan. 2025 – Present",
-    "demo": "",
     "example": false,
     "link": "https://www.westtn.consulting/en",
     "role": "Software Engineer Intern",
@@ -78,7 +105,8 @@
     "title": "West TN Consulting",
     "type": "Internship",
     "updatedAt": 1794586060771,
-    "id": "west-tn-consulting"
+    "id": "west-tn-consulting",
+    "demo": ""
   },
   {
     "bullets": [
@@ -89,7 +117,6 @@
     "category": "Backend",
     "createdAt": 1794317770660,
     "dates": "Nov. 2026",
-    "demo": "https://www.rahulmoka.com/projects/cpp-order-book",
     "example": false,
     "link": "https://github.com/RahulBruh/cpp-order-book",
     "role": "Solo developer",
@@ -107,7 +134,8 @@
     "title": "C++ Limit Order Book & Matching Engine",
     "type": "Personal",
     "updatedAt": 1795043383561,
-    "id": "c-limit-order-book-matching-engine"
+    "id": "c-limit-order-book-matching-engine",
+    "demo": "https://www.rahulmoka.com/projects/cpp-order-book"
   },
   {
     "bullets": [
@@ -118,7 +146,6 @@
     "category": "Frontend",
     "createdAt": 1793897120717,
     "dates": "Nov. 2026",
-    "demo": "https://kestrel-spend.rahulmoka.workers.dev/kestrel-spend/",
     "example": false,
     "link": "https://github.com/RahulBruh/kestrel-spend",
     "role": "Solo developer",
@@ -136,7 +163,8 @@
     "title": "Kestrel: Keyboard-First Spend Console",
     "type": "Personal",
     "updatedAt": 1795538492999,
-    "id": "kestrel-keyboard-first-spend-console"
+    "id": "kestrel-keyboard-first-spend-console",
+    "demo": "https://kestrel-spend.rahulmoka.workers.dev/kestrel-spend/"
   },
   {
     "bullets": [
@@ -180,7 +208,6 @@
     "category": "Machine Learning / AI",
     "createdAt": 1791814388194,
     "dates": "Oct. 2026 – Nov. 2026",
-    "demo": "https://www.rahulmoka.com/projects/transaction-nlp",
     "example": false,
     "link": "https://github.com/RahulBruh/transaction-nlp",
     "role": "Solo developer",
@@ -200,7 +227,8 @@
     "title": "Transaction NLP: Merchant Matching & Categorization",
     "type": "Personal",
     "updatedAt": 1795041598357,
-    "id": "transaction-nlp-merchant-matching-categorization"
+    "id": "transaction-nlp-merchant-matching-categorization",
+    "demo": "https://www.rahulmoka.com/projects/transaction-nlp"
   },
   {
     "bullets": [
@@ -213,7 +241,6 @@
     "category": "Machine Learning / AI",
     "createdAt": 1791330000000,
     "dates": "Oct. 2026",
-    "demo": "https://claude.ai/artifact/RamK4pxeNPBKA4tSJDqmwH",
     "example": false,
     "link": "https://github.com/RahulBruh/skills-support-agent",
     "role": "Solo developer",
@@ -234,7 +261,8 @@
     "title": "Skills-Driven Support Agent",
     "type": "Personal",
     "updatedAt": 1794430013362,
-    "id": "skills-support-agent"
+    "id": "skills-support-agent",
+    "demo": "https://claude.ai/artifact/RamK4pxeNPBKA4tSJDqmwH"
   },
   {
     "bullets": [
@@ -245,7 +273,6 @@
     "category": "Machine Learning / AI",
     "createdAt": 1791329999000,
     "dates": "Oct. 2026",
-    "demo": "https://claude.ai/artifact/QoB56gHsNM6YG6FmLPyNMq",
     "example": false,
     "link": "https://github.com/RahulBruh/agent-eval-harness",
     "role": "Solo developer",
@@ -264,7 +291,8 @@
     "title": "Agent Evaluation & Benchmarking Harness",
     "type": "Personal",
     "updatedAt": 1794430010273,
-    "id": "agent-eval-harness"
+    "id": "agent-eval-harness",
+    "demo": "https://claude.ai/artifact/QoB56gHsNM6YG6FmLPyNMq"
   },
   {
     "bullets": [
@@ -300,7 +328,6 @@
     "category": "Machine Learning / AI",
     "createdAt": 1791329997000,
     "dates": "Oct. 2026",
-    "demo": "https://main.d35dfcm91lxufk.amplifyapp.com/",
     "example": false,
     "link": "https://github.com/frsfzl/codelinc11",
     "role": "4-person team",
@@ -316,7 +343,8 @@
     "title": "Linc: AI Life Insurance Assistant",
     "type": "Hackathon",
     "updatedAt": 1795532907862,
-    "id": "linc-codelinc11"
+    "id": "linc-codelinc11",
+    "demo": "https://main.d35dfcm91lxufk.amplifyapp.com/"
   },
   {
     "bullets": [
@@ -500,7 +528,6 @@
     "category": "Other",
     "createdAt": 1791329988000,
     "dates": "Sep. 2025",
-    "demo": "https://rahulmoka.com/projects/astar-route-search",
     "example": false,
     "link": "https://github.com/RahulBruh/Map_Route_Search_Algorithm",
     "role": "",
@@ -513,7 +540,8 @@
     "title": "A* Route Search",
     "type": "Personal",
     "updatedAt": 1794432006228,
-    "id": "astar-route-search"
+    "id": "astar-route-search",
+    "demo": "https://rahulmoka.com/projects/astar-route-search"
   },
   {
     "bullets": [
